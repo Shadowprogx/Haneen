@@ -36,7 +36,6 @@ export const RECIPIENT_NAME = 'Hanen';
  * SCENE 1 — THE MAGICAL ENTRANCE
  */
 export const ENTRANCE_CONTENT = {
-  kicker: 'For Hanen · A Birthday Story',
   buttonLabel: 'Open Your Surprise ❤️',
   buttonCaption: 'دوسي هنا يا فحلة',
   soundNote: 'قولتلك علي الصوت',
@@ -344,5 +343,7 @@ export const GROWING_UP_TIMELINE_PHOTOS = [
 
 export const FINAL_BIRTHDAY_TRIBUTE = {
   closingMessage: 'happy birthday to you ya malban',
+  memeStickerSrc: '/assets/stickers/hanen-meme-sticker.png',
+  hopeYouLiked: 'I hope you liked this simple little gift ❤️',
   replayLabel: 'Experience Again',
 };

@@ -272,19 +272,89 @@ export const MemoriesGalleryScene: React.FC<MemoriesGallerySceneProps> = ({
 
   return (
     <section
-      className="relative min-h-screen w-full pb-36 pt-14 text-[#43152a] sm:pt-20"
+      className="relative min-h-screen w-full overflow-x-hidden pb-36 pt-16 text-[#43152a] sm:pt-24"
       style={{
         background:
           'linear-gradient(180deg, #fce7f2 0%, #fff7fa 14%, #fff9fc 82%, #fce4ef 100%)',
       }}
     >
+      {/* Light, tasteful birthday celebration atmosphere (delicate pastel bunting + soft ambient balloons) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 overflow-hidden"
+      >
+        {/* Delicate pastel rose & gold birthday pennant bunting draped across the top */}
+        <svg
+          viewBox="0 0 1200 110"
+          preserveAspectRatio="none"
+          className="h-16 w-full opacity-80 sm:h-24"
+          fill="none"
+        >
+          <path
+            d="M0 12 Q 300 76 600 22 Q 900 76 1200 12"
+            stroke="#e89ec0"
+            strokeWidth="2"
+          />
+          {[
+            { x: 75, y: 31, c: '#f9a8d4' },
+            { x: 165, y: 45, c: '#fde68a' },
+            { x: 255, y: 50, c: '#f472b6' },
+            { x: 345, y: 46, c: '#ffffff' },
+            { x: 435, y: 38, c: '#fbcfe8' },
+            { x: 525, y: 27, c: '#fde68a' },
+            { x: 675, y: 27, c: '#f9a8d4' },
+            { x: 765, y: 38, c: '#ffffff' },
+            { x: 855, y: 46, c: '#f472b6' },
+            { x: 945, y: 50, c: '#fde68a' },
+            { x: 1035, y: 45, c: '#fbcfe8' },
+            { x: 1125, y: 31, c: '#f9a8d4' },
+          ].map((flag, i) => (
+            <polygon
+              key={i}
+              points={`${flag.x - 18},${flag.y} ${flag.x + 18},${flag.y} ${flag.x},${flag.y + 34}`}
+              fill={flag.c}
+              stroke="#efb8d2"
+              strokeWidth="1"
+            />
+          ))}
+        </svg>
+
+        {/* Soft translucent pastel birthday balloons floating lightly near the edges */}
+        <svg
+          viewBox="0 0 80 140"
+          className="animate-float-slow absolute left-4 top-20 hidden w-14 opacity-45 sm:block md:left-10 md:w-16"
+          fill="none"
+        >
+          <ellipse cx="40" cy="44" rx="28" ry="34" fill="#f9a8d4" />
+          <ellipse cx="31" cy="32" rx="7" ry="12" fill="#ffffff" fillOpacity="0.45" transform="rotate(-18 31 32)" />
+          <polygon points="36,78 44,78 40,84" fill="#ec4899" />
+          <path d="M40 84 Q 34 106 43 136" stroke="#d882aa" strokeWidth="1.5" />
+        </svg>
+
+        <svg
+          viewBox="0 0 80 140"
+          className="animate-float-slow absolute right-4 top-24 hidden w-14 opacity-45 sm:block md:right-12 md:w-16"
+          style={{ animationDelay: '1.8s' }}
+          fill="none"
+        >
+          <ellipse cx="40" cy="44" rx="26" ry="32" fill="#fde68a" />
+          <ellipse cx="31" cy="32" rx="6.5" ry="11" fill="#ffffff" fillOpacity="0.55" transform="rotate(-18 31 32)" />
+          <polygon points="36,76 44,76 40,82" fill="#f59e0b" />
+          <path d="M40 82 Q 46 105 37 136" stroke="#d8a258" strokeWidth="1.5" />
+        </svg>
+      </div>
+
       {/* Clean Gallery Header */}
       <motion.header
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto max-w-3xl px-6 text-center"
+        className="relative z-10 mx-auto max-w-3xl px-6 text-center"
       >
+        <p className="mb-2 text-xs font-semibold tracking-[0.22em] text-[#c82d6f]/85">
+          ✦ Happy Birthday, Hanen ✦
+        </p>
+
         <h1 className="font-editorial text-[clamp(2.2rem,5vw,3.75rem)] font-semibold leading-[1.08] text-[#43152a]">
           {MEMORIES_GALLERY_HEADER.title}
         </h1>
@@ -378,17 +448,45 @@ export const MemoriesGalleryScene: React.FC<MemoriesGallerySceneProps> = ({
           ))}
         </div>
 
-        {/* Final Birthday Line directly underneath the 5 photos */}
+        {/* Final Birthday Line + Cropped Meme Sticker right next to it + English closing line */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 px-4 text-center sm:mt-12"
+          className="mt-10 flex flex-col items-center px-4 text-center sm:mt-14"
         >
-          <h2 className="font-editorial text-[clamp(2.1rem,5.2vw,3.8rem)] font-semibold leading-tight tracking-tight text-[#b82362] drop-shadow-[0_6px_22px_rgba(236,72,153,0.22)]">
-            {FINAL_BIRTHDAY_TRIBUTE.closingMessage}
-          </h2>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <h2 className="font-editorial text-[clamp(2.1rem,5.2vw,3.8rem)] font-semibold leading-tight tracking-tight text-[#b82362] drop-shadow-[0_6px_22px_rgba(236,72,153,0.22)]">
+              {FINAL_BIRTHDAY_TRIBUTE.closingMessage}
+            </h2>
+
+            {/* Cropped glossy die-cut meme sticker right beside the birthday wish */}
+            <motion.button
+              type="button"
+              onClick={() =>
+                setZoomedPhoto({
+                  src: FINAL_BIRTHDAY_TRIBUTE.memeStickerSrc,
+                  alt: 'Birthday meme sticker',
+                })
+              }
+              whileHover={{ scale: 1.08, rotate: 0 }}
+              whileTap={{ scale: 0.96 }}
+              className="group relative w-24 shrink-0 rotate-[4deg] overflow-hidden rounded-[18px] border-[4px] border-white bg-white p-1 shadow-[0_14px_34px_rgba(194,49,107,0.26)] ring-1 ring-[#f3bfd7] transition-shadow hover:shadow-[0_18px_42px_rgba(217,56,122,0.36)] sm:w-28"
+              aria-label="View meme sticker"
+            >
+              <img
+                src={FINAL_BIRTHDAY_TRIBUTE.memeStickerSrc}
+                alt="Birthday meme sticker"
+                className="h-auto w-full rounded-[12px] object-contain"
+                loading="lazy"
+              />
+            </motion.button>
+          </div>
+
+          <p className="mt-5 max-w-lg text-base font-medium text-[#7c3556] sm:text-lg">
+            {FINAL_BIRTHDAY_TRIBUTE.hopeYouLiked}
+          </p>
         </motion.div>
       </motion.section>
 

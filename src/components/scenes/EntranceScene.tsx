@@ -74,26 +74,10 @@ export const EntranceScene: React.FC<EntranceSceneProps> = ({ onStartJourney }) 
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 mx-auto flex max-w-2xl flex-col items-center text-center"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="mb-6 text-xs font-medium tracking-[0.22em] text-[#ffc4df]/85"
-        >
-          {ENTRANCE_CONTENT.kicker}
-        </motion.p>
-
-        {/* Fine rose hairline ornament */}
-        <div
-          aria-hidden="true"
-          className="mb-8 h-px w-16 bg-gradient-to-r from-transparent via-[#ff9ec7]/70 to-transparent"
-        />
-
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.35 }}
-          className="mt-2"
+          transition={{ duration: 0.85, delay: 0.25 }}
         >
           <button
             type="button"

@@ -33,24 +33,30 @@ function BirthdayExperienceShell() {
     setScene(next);
   };
 
+  const isAsciiCinema = scene === 'eye' || scene === 'heart';
   const particleTheme: 'dark' | 'light' =
     scene === 'gift' || scene === 'memories' ? 'light' : 'dark';
 
   useEffect(() => {
-    document.documentElement.style.backgroundColor =
-      particleTheme === 'light' ? '#fce7f2' : '#210713';
-  }, [particleTheme]);
+    document.documentElement.style.backgroundColor = isAsciiCinema
+      ? '#020204'
+      : particleTheme === 'light'
+        ? '#fce7f2'
+        : '#210713';
+  }, [isAsciiCinema, particleTheme]);
 
   return (
     <main className="relative min-h-screen w-full">
       {/* Custom calligraphic "H" mouse cursor dripping pink hearts */}
       <RomanticCursorH />
 
-      {/* Subtle interactive floating hearts & sparkle layer across all scenes */}
-      <RomanticParticles
-        theme={particleTheme}
-        density={scene === 'memories' ? 14 : 22}
-      />
+      {/* Subtle interactive floating hearts & sparkle layer (hidden during pure pitch-black ASCII cinema) */}
+      {!isAsciiCinema && (
+        <RomanticParticles
+          theme={particleTheme}
+          density={scene === 'memories' ? 14 : 22}
+        />
+      )}
 
       {/* Connected cinematic scene transitions — AudioProvider stays mounted above */}
       <AnimatePresence mode="wait">
@@ -83,8 +89,8 @@ function BirthdayExperienceShell() {
             key="scene-eye"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <EyeJourneyScene onComplete={() => transitionTo('heart')} />
           </motion.div>
@@ -93,10 +99,10 @@ function BirthdayExperienceShell() {
         {scene === 'heart' && (
           <motion.div
             key="scene-heart"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <Heart3DScene onComplete={() => transitionTo('memories')} />
           </motion.div>
