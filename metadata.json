@@ -1,6 +1,6 @@
 {
   "name": "For Hanen — A Cinematic Birthday Journey",
   "description": "An interactive 3D romantic birthday surprise website crafted for Hanen, featuring an ASCII eye journey, opening 3D heart, Hello Kitty gift box, persistent Fairy soundtrack, and vertical memories video gallery.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -8,6 +8,7 @@ import {
   MEMORIES_GALLERY_HEADER,
   type MemoryVideoItem,
 } from '../../config/assets';
+import { BirthdayCakeWish } from '../BirthdayCakeWish';
 
 interface MemoriesGallerySceneProps {
   onReplayJourney: () => void;
@@ -447,6 +448,9 @@ export const MemoriesGalleryScene: React.FC<MemoriesGallerySceneProps> = ({
             </React.Fragment>
           ))}
         </div>
+
+        {/* Interactive Make-a-Wish Birthday Cake (Blow into Mic / Tap Candles -> Full-Screen Fireworks!) */}
+        <BirthdayCakeWish />
 
         {/* Final Birthday Line + Cropped Meme Sticker right next to it + English closing line */}
         <motion.div
