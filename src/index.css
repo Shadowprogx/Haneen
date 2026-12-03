@@ -189,6 +189,11 @@
     cursor: none !important;
   }
 
+  input[type="text"],
+  textarea {
+    cursor: text !important;
+  }
+
   .romantic-h-cursor {
     display: block !important;
   }

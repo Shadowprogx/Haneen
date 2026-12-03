@@ -293,6 +293,16 @@ export const GiftBox3DScene: React.FC<GiftBox3DSceneProps> = ({ onContinueToNext
     }, 520);
   };
 
+  // Close zoomed photo cleanly with Escape key
+  useEffect(() => {
+    if (!zoomedPhoto) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomedPhoto(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomedPhoto]);
+
   const triggerOpenGiftRef = useRef(triggerOpenGift);
   triggerOpenGiftRef.current = triggerOpenGift;
 
@@ -1023,10 +1033,19 @@ export const GiftBox3DScene: React.FC<GiftBox3DSceneProps> = ({ onContinueToNext
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
 
-      confettiGeo.dispose();
-      confettiMat.dispose();
-      streamerGeo.dispose();
-      streamerMat.dispose();
+      // Full recursive GPU geometry & material disposal so replaying never leaks WebGL buffers
+      scene.traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh) {
+          const mesh = obj as THREE.Mesh;
+          mesh.geometry?.dispose();
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach((m) => m.dispose());
+          } else {
+            mesh.material?.dispose();
+          }
+        }
+      });
+      innerGlowMat.dispose();
       kittySideTex.dispose();
       lidTopTex.dispose();
       contactTex.dispose();
@@ -1124,12 +1143,16 @@ export const GiftBox3DScene: React.FC<GiftBox3DSceneProps> = ({ onContinueToNext
                   className="pointer-events-auto group relative w-full overflow-hidden rounded-[20px] border-[5px] border-white bg-white p-1.5 shadow-[0_18px_46px_rgba(194,49,107,0.22)] ring-1 ring-[#f4bfd8]/80 transition-shadow hover:shadow-[0_24px_60px_rgba(217,56,122,0.34)] md:max-w-[250px]"
                   aria-label="View photo"
                 >
-                  <div className="overflow-hidden rounded-[14px] bg-[#fdf1f7]">
+                  <div className="relative overflow-hidden rounded-[14px] bg-[#fdf1f7]">
                     <img
                       src={photo.src}
                       alt={photo.alt}
                       className="h-auto max-h-[26vh] w-full object-contain md:max-h-[28vh]"
                       loading="eager"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                     />
                   </div>
                 </motion.button>
@@ -1207,12 +1230,16 @@ export const GiftBox3DScene: React.FC<GiftBox3DSceneProps> = ({ onContinueToNext
                   className="pointer-events-auto group relative w-full overflow-hidden rounded-[20px] border-[5px] border-white bg-white p-1.5 shadow-[0_18px_46px_rgba(194,49,107,0.22)] ring-1 ring-[#f4bfd8]/80 transition-shadow hover:shadow-[0_24px_60px_rgba(217,56,122,0.34)] md:max-w-[235px]"
                   aria-label="View photo"
                 >
-                  <div className="overflow-hidden rounded-[14px] bg-[#fdf1f7]">
+                  <div className="relative overflow-hidden rounded-[14px] bg-[#fdf1f7]">
                     <img
                       src={photo.src}
                       alt={photo.alt}
                       className="h-auto max-h-[26vh] w-full object-contain md:max-h-[28vh]"
                       loading="eager"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                     />
                   </div>
                 </motion.button>

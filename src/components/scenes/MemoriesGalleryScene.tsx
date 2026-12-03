@@ -253,6 +253,15 @@ export const MemoriesGalleryScene: React.FC<MemoriesGallerySceneProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    if (!zoomedPhoto) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomedPhoto(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomedPhoto]);
+
   const handleAttachVideoToSlot = (id: string, file: File) => {
     const objectUrl = URL.createObjectURL(file);
     createdUrlsRef.current.push(objectUrl);
@@ -422,7 +431,7 @@ export const MemoriesGalleryScene: React.FC<MemoriesGallerySceneProps> = ({
                 aria-label={photo.alt}
               >
                 <div
-                  className={`overflow-hidden rounded-[15px] bg-[#fdf1f7] ${
+                  className={`relative overflow-hidden rounded-[15px] bg-[#fdf1f7] ${
                     photo.isCoupleFinale ? 'aspect-[4/3]' : 'aspect-[4/5]'
                   }`}
                 >
@@ -431,6 +440,10 @@ export const MemoriesGalleryScene: React.FC<MemoriesGallerySceneProps> = ({
                     alt={photo.alt}
                     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                     loading="lazy"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                   />
                 </div>
               </motion.button>

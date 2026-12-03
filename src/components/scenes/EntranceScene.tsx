@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ENTRANCE_CONTENT } from '../../config/assets';
+import { SilkRosePetals } from '../SilkRosePetals';
 
 interface EntranceSceneProps {
   onStartJourney: () => void;
@@ -83,6 +84,9 @@ export const EntranceScene: React.FC<EntranceSceneProps> = ({ onStartJourney }) 
         <div className="absolute right-[22%] top-[24%] h-32 w-32 rounded-full bg-[#ff85c0]/15 blur-2xl" />
         <div className="absolute left-[64%] top-[74%] h-20 w-20 rounded-full bg-[#ffe0ef]/15 blur-xl" />
       </div>
+
+      {/* Realistic tumbling silk rose petals & champagne starlight dust */}
+      <SilkRosePetals />
 
       {/* Kinetic Moving "Haneen" Typography Streams Gliding Smoothly in the Background */}
       <div
