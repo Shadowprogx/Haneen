@@ -8,10 +8,11 @@ import { EntranceScene } from './components/scenes/EntranceScene';
 import { GiftBox3DScene } from './components/scenes/GiftBox3DScene';
 import { EyeJourneyScene } from './components/scenes/EyeJourneyScene';
 import { Heart3DScene } from './components/scenes/Heart3DScene';
+import { CodedLilies3DScene } from './components/scenes/CodedLilies3DScene';
 import { MemoriesGalleryScene } from './components/scenes/MemoriesGalleryScene';
 
-// New order: Entrance -> Message/Gift (video sound) -> Her Eyes (Fairy) -> 3D Heart (Fairy) -> Memories (Fairy)
-const SCENE_ORDER: SceneId[] = ['entrance', 'gift', 'eye', 'heart', 'memories'];
+// Story flow: Entrance -> Message/Gift -> Her Eyes -> 3D Heart -> Coded Lilies -> Memories
+const SCENE_ORDER: SceneId[] = ['entrance', 'gift', 'eye', 'heart', 'flowers', 'memories'];
 
 function BirthdayExperienceShell() {
   const { switchToFairySound, stopAllAudio } = usePersistentAudio();
@@ -23,7 +24,7 @@ function BirthdayExperienceShell() {
     setUnlockedMaxIndex((prev) => Math.max(prev, nextIdx));
 
     // Switch cleanly from the Gift Box sound to John Michael Howell — "Fairy" when moving past the gift
-    if (next === 'eye' || next === 'heart' || next === 'memories') {
+    if (next === 'eye' || next === 'heart' || next === 'flowers' || next === 'memories') {
       switchToFairySound();
     } else if (next === 'entrance') {
       stopAllAudio();
@@ -33,24 +34,27 @@ function BirthdayExperienceShell() {
     setScene(next);
   };
 
-  const isAsciiCinema = scene === 'eye' || scene === 'heart';
+  const isAsciiCinema = scene === 'eye' || scene === 'heart' || scene === 'flowers';
   const particleTheme: 'dark' | 'light' =
     scene === 'gift' || scene === 'memories' ? 'light' : 'dark';
 
   useEffect(() => {
-    document.documentElement.style.backgroundColor = isAsciiCinema
-      ? '#020204'
-      : particleTheme === 'light'
-        ? '#fce7f2'
-        : '#210713';
-  }, [isAsciiCinema, particleTheme]);
+    document.documentElement.style.backgroundColor =
+      scene === 'flowers'
+        ? '#000000'
+        : isAsciiCinema
+          ? '#020204'
+          : particleTheme === 'light'
+            ? '#fce7f2'
+            : '#210713';
+  }, [isAsciiCinema, particleTheme, scene]);
 
   return (
     <main className="relative min-h-screen w-full">
       {/* Custom calligraphic "H" mouse cursor dripping pink hearts */}
       <RomanticCursorH />
 
-      {/* Subtle interactive floating hearts & sparkle layer (hidden during pure pitch-black ASCII cinema) */}
+      {/* Subtle interactive floating hearts & sparkle layer (hidden during pure pitch-black cinema) */}
       {!isAsciiCinema && (
         <RomanticParticles
           theme={particleTheme}
@@ -104,7 +108,19 @@ function BirthdayExperienceShell() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Heart3DScene onComplete={() => transitionTo('memories')} />
+            <Heart3DScene onComplete={() => transitionTo('flowers')} />
+          </motion.div>
+        )}
+
+        {scene === 'flowers' && (
+          <motion.div
+            key="scene-flowers"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <CodedLilies3DScene onComplete={() => transitionTo('memories')} />
           </motion.div>
         )}
 

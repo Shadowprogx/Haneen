@@ -262,13 +262,13 @@ export const Heart3DScene: React.FC<Heart3DSceneProps> = ({ onComplete }) => {
         </p>
       </motion.div>
 
-      {/* Luminous warm blush-rose veil transitioning cleanly into the Memories video gallery */}
+      {/* Seamless midnight-black veil melting directly into the pitch-black coded Stargazer Lilies */}
       <motion.div
         aria-hidden="true"
         initial={false}
         animate={{ opacity: stage === 'exiting' ? 1 : 0 }}
         transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none fixed inset-0 z-30 bg-gradient-to-b from-[#fff5fa] via-[#fce4ef] to-[#f9d2e5]"
+        className="pointer-events-none fixed inset-0 z-30 bg-gradient-to-b from-[#16020a] via-[#060103] to-black"
       />
     </section>
   );

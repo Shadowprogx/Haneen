@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Music, Pause, Play, RotateCcw, Upload, Volume2, VolumeX } from 'lucide-react';
 import { usePersistentAudio } from '../context/AudioContext';
 
-export type SceneId = 'entrance' | 'eye' | 'heart' | 'gift' | 'memories';
+export type SceneId = 'entrance' | 'eye' | 'heart' | 'flowers' | 'gift' | 'memories';
 
 interface FloatingMusicPlayerProps {
   currentScene: SceneId;
@@ -15,6 +15,7 @@ const SCENE_STEPS: { id: SceneId; label: string }[] = [
   { id: 'gift', label: 'Message' },
   { id: 'eye', label: 'Her Eyes' },
   { id: 'heart', label: 'Heart' },
+  { id: 'flowers', label: 'Flowers' },
   { id: 'memories', label: 'Memories' },
 ];
 
@@ -54,7 +55,7 @@ export const FloatingMusicPlayer: React.FC<FloatingMusicPlayerProps> = ({
   return (
     <aside
       aria-label="Background music player and journey navigation"
-      className="fixed bottom-4 left-1/2 z-50 w-[min(94vw,640px)] -translate-x-1/2 px-1"
+      className="fixed bottom-4 left-1/2 z-50 w-[min(94vw,680px)] -translate-x-1/2 px-1"
     >
       {/* Solid/rgba surface without backdrop-filter so WebGL rendering stays 60fps smooth */}
       <div
